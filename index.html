@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dinesh N | Python Full Stack Developer</title>
   <meta name="description" content="Portfolio of Dinesh N, a Python Full Stack Developer building responsive, accessible web applications with Python, Django, MySQL, HTML, CSS and JavaScript.">
-  <meta name="theme-color" content="#0a0c11">
+  <meta name="theme-color" content="#ffffff">
   <meta name="author" content="Dinesh N">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dinesh N | Python Full Stack Developer">
@@ -20,9 +20,8 @@
   <!-- Set theme early so the page does not flash -->
   <script>
     (function () {
-      var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      var t = 'light';
+      try { t = localStorage.getItem('theme-pref') || 'light'; } catch (e) {}
       document.documentElement.setAttribute('data-theme', t);
       document.documentElement.classList.add('js');
     })();
@@ -143,6 +142,7 @@
 
     /* Cards */
     .cards { display: grid; gap: 1.4rem; }
+    .cards.two { grid-template-columns: repeat(2, 1fr); }
     .cards.three { grid-template-columns: repeat(3, 1fr); }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); transition: transform .25s, border-color .25s, box-shadow .25s; }
     .card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 16px 40px color-mix(in srgb, var(--accent) 22%, transparent); }
@@ -225,7 +225,7 @@
       .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
       .hero-photo { order: -1; }
       .stats { grid-template-columns: repeat(2, 1fr); }
-      .cards.three, .skill-groups { grid-template-columns: 1fr; }
+      .cards.two, .cards.three, .skill-groups { grid-template-columns: 1fr; }
       .c1 { left: 0; } .c2 { right: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -287,7 +287,7 @@
 
         <div class="stats">
           <div class="stat"><b data-count="8" data-suffix="+">0</b><span>Months of experience</span></div>
-          <div class="stat"><b data-count="3">0</b><span>Projects built</span></div>
+          <div class="stat"><b data-count="4">0</b><span>Projects built</span></div>
           <div class="stat"><b data-count="95" data-suffix="%">0</b><span>Lighthouse accessibility</span></div>
           <div class="stat"><b data-count="30" data-suffix="%">0</b><span>Faster page load</span></div>
         </div>
@@ -364,35 +364,41 @@
           <button class="filter" type="button" data-filter="fullstack">Full stack</button>
           <button class="filter" type="button" data-filter="frontend">Frontend</button>
         </div>
-        <div class="cards three">
+        <div class="cards two">
           <article class="card project" data-cat="fullstack">
-            <div class="thumb-wrap"><div class="thumb t1" role="img" aria-label="MIMI e-commerce website preview">🛒</div></div>
+            <div class="thumb-wrap"><img src="./assets/image/mimishop.png" alt="MiMi Shop screenshot" style="width:100%;height:auto;display:block;"></div>
             <div class="card-body">
-              <h3>MIMI: Voice-based e-commerce</h3>
-              <p>An e-commerce website for visually challenged users with Text-to-Speech assistance for product navigation, system messages and order confirmations. Includes user authentication, product management, shopping cart and order processing.</p>
-              <p class="result">Result: 80% of 5 test users completed an order using voice only.</p>
-              <ul class="tags"><li>Python</li><li>Django</li><li>MySQL</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li></ul>
-              <div class="p-links"><a href="https://github.com/dineshnandhan07" rel="noopener" target="_blank">Source code</a></div>
-            </div>
-          </article>
-          <article class="card project" data-cat="frontend">
-            <div class="thumb-wrap"><div class="thumb t2" role="img" aria-label="Restaurant website preview">🍽️</div></div>
-            <div class="card-body">
-              <h3>Responsive restaurant website</h3>
-              <p>Built during my internship at Codebind Technologies with a homepage, menu showcase, contact information and navigation bar.</p>
-              <p class="result">Result: 92% Lighthouse performance, 95% accessibility, 30% faster load.</p>
-              <ul class="tags"><li>HTML5</li><li>CSS3</li><li>Responsive design</li></ul>
-              <div class="p-links"><a href="https://github.com/dineshnandhan07" rel="noopener" target="_blank">Source code</a></div>
-            </div>
-          </article>
-          <article class="card project" data-cat="frontend">
-            <div class="thumb-wrap"><div class="thumb t3" role="img" aria-label="Personal portfolio preview">🌐</div></div>
-            <div class="card-body">
-              <h3>Personal portfolio</h3>
-              <p>A responsive portfolio with dark and light mode that showcases my skills, experience, education and projects.</p>
-              <p class="result">Result: Live on the web and works on mobile, tablet and desktop.</p>
+              <h3>MiMi Shop</h3>
+              <p>An online shop with product browsing, cart and checkout.</p>
               <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-              <div class="p-links"><a href="https://dineshportfolio-nu.vercel.app" rel="noopener" target="_blank">Live demo</a><a href="https://github.com/dineshnandhan07" rel="noopener" target="_blank">Source code</a></div>
+              <div class="p-links"><a href="https://mimishop-ruby.vercel.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/dineshnandhan07/mimishop" target="_blank" rel="noopener">Source code</a></div>
+            </div>
+          </article>
+          <article class="card project" data-cat="fullstack">
+            <div class="thumb-wrap"><img src="./assets/image/teashop.png" alt="Teashop screenshot" style="width:100%;height:auto;display:block;"></div>
+            <div class="card-body">
+              <h3>Teashop</h3>
+              <p>A tea shop website with a product showcase and ordering page.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <div class="p-links"><a href="https://tea4us.netlify.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/dineshnandhan07/teashop" target="_blank" rel="noopener">Source code</a></div>
+            </div>
+          </article>
+          <article class="card project" data-cat="frontend">
+            <div class="thumb-wrap"><img src="./assets/image/todolist.png" alt="Flow Todo List screenshot" style="width:100%;height:auto;display:block;"></div>
+            <div class="card-body">
+              <h3>Flow Todo List</h3>
+              <p>A todo list app to add, complete and manage daily tasks.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <div class="p-links"><a href="https://todolist-1007.dineshnandhan07.workers.dev/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/dineshnandhan07/flow-todolist" target="_blank" rel="noopener">Source code</a></div>
+            </div>
+          </article>
+          <article class="card project" data-cat="frontend">
+            <div class="thumb-wrap"><img src="./assets/image/compass.png" alt="Compose screenshot" style="width:100%;height:auto;display:block;"></div>
+            <div class="card-body">
+              <h3>Compass</h3>
+              <p>A web app for writing and composing content in the browser.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <div class="p-links"><a href="https://compose.dineshnandhan07.workers.dev/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/dineshnandhan07/compose" target="_blank" rel="noopener">Source code</a></div>
             </div>
           </article>
         </div>
@@ -489,15 +495,18 @@
 
       /* Theme toggle */
       var btn = document.getElementById('theme');
-      function setTheme(t) {
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      function applyTheme(t) {
         root.setAttribute('data-theme', t);
         btn.textContent = t === 'dark' ? '☀️' : '🌙';
         btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-        try { localStorage.setItem('theme', t); } catch (e) {}
+        if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#0a0c11' : '#ffffff');
       }
-      setTheme(root.getAttribute('data-theme') || 'dark');
+      applyTheme(root.getAttribute('data-theme') || 'light');
       btn.addEventListener('click', function () {
-        setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('theme-pref', next); } catch (e) {}
       });
 
       /* Mobile menu */
